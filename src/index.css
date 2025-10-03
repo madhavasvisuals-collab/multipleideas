@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Educational Platform Design System */
+@layer base {
+  :root {
+    /* Core Brand Colors - Deep Navy & Gold Theme */
+    --background: 247 243 239; /* Ivory/Off-white #F7F3EF */
+    --foreground: 11 37 69; /* Deep Navy #0B2545 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 11 37 69;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 11 37 69;
+
+    /* Primary: Deep Navy */
+    --primary: 210 75% 17%; /* #0B2545 */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 210 60% 25%;
+    --primary-dark: 210 85% 12%;
+
+    /* Secondary: Gold Accent */
+    --secondary: 45 85% 52%; /* #D4AF37 */
+    --secondary-foreground: 11 37 69;
+    --secondary-light: 45 90% 65%;
+    --secondary-dark: 45 80% 40%;
+
+    /* Accent: Slate Gray */
+    --accent: 220 13% 46%; /* #6B7280 */
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 50%, hsl(var(--secondary)) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(220 15% 95%));
+    --gradient-overlay: linear-gradient(135deg, hsl(var(--primary) / 0.9), hsl(var(--primary-light) / 0.8));
+
+    /* Elegant Shadows */
+    --shadow-premium: 0 25px 50px -12px hsl(var(--primary) / 0.25);
+    --shadow-card: 0 10px 25px -5px hsl(var(--primary) / 0.1), 0 4px 6px -2px hsl(var(--primary) / 0.05);
+    --shadow-glow: 0 0 40px hsl(var(--secondary) / 0.3);
+    --shadow-elegant: 0 20px 25px -5px hsl(220 25% 8% / 0.1), 0 10px 10px -5px hsl(220 25% 8% / 0.04);
+
+    /* Smooth Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: var(--secondary);
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 11 37 69; /* Deep Navy background */
+    --foreground: 247 243 239; /* Ivory text */
+
+    --card: 210 75% 12%;
+    --card-foreground: 247 243 239;
+
+    --popover: 210 75% 12%;
+    --popover-foreground: 247 243 239;
+
+    --primary: 45 85% 52%; /* Gold in dark mode */
+    --primary-foreground: 11 37 69;
+    --primary-light: 45 90% 65%;
+    --primary-dark: 45 80% 40%;
+
+    --secondary: 210 60% 25%;
+    --secondary-foreground: 247 243 239;
+
+    --accent: 220 13% 60%;
+    --accent-foreground: 11 37 69;
+
+    --muted: 210 60% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --border: 210 60% 20%;
+    --input: 210 60% 20%;
+    --ring: var(--primary);
+
+    --sidebar-background: 210 75% 8%;
+    --sidebar-foreground: 247 243 239;
+    --sidebar-primary: 45 85% 52%;
+    --sidebar-primary-foreground: 11 37 69;
+    --sidebar-accent: 210 60% 15%;
+    --sidebar-accent-foreground: 247 243 239;
+    --sidebar-border: 210 60% 20%;
+    --sidebar-ring: 45 85% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Premium Button Variants */
+  .btn-premium {
+    @apply bg-gradient-primary text-white shadow-premium hover:shadow-glow transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-secondary-premium {
+    @apply bg-gradient-secondary text-primary shadow-card hover:shadow-premium transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-outline-premium {
+    @apply border-2 border-primary text-primary bg-transparent hover:bg-primary hover:text-white shadow-card hover:shadow-premium transition-all duration-300;
+  }
+
+  /* Premium Card Styles */
+  .card-premium {
+    @apply bg-card border border-border/50 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .card-hero {
+    @apply bg-gradient-hero text-white shadow-premium;
+  }
+
+  /* Section Backgrounds */
+  .section-coaching {
+    @apply bg-gradient-to-br from-primary/5 to-secondary/5;
+  }
+
+  .section-books {
+    @apply bg-gradient-to-br from-accent/5 to-primary/5;
+  }
+
+  .section-upskill {
+    @apply bg-gradient-to-br from-secondary/5 to-accent/5;
+  }
+
+  .section-harsh-truth {
+    @apply bg-gradient-to-br from-destructive/5 to-primary/5;
+  }
+
+  /* Text Gradients */
+  .text-gradient-primary {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+
+  .text-gradient-secondary {
+    @apply bg-gradient-secondary bg-clip-text text-transparent;
+  }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility Classes */
+.container-premium {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-16 lg:py-24;
+}
+
+.hero-padding {
+  @apply py-20 lg:py-32;
+}

@@ -1,0 +1,13 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "preview-0dq6uguwg3d9dlol9con",
+    "compatibility_date": "2025-06-17",
+    "compatibility_flags": ["nodejs_compat"],
+    "observability": {
+      "enabled": true,
+    },
+    "assets": {
+      "not_found_handling": "single-page-application",
+      "directory": "./dist"
+    }
+  }
